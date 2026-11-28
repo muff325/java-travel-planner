@@ -22,12 +22,27 @@ public class Main {
 
         Trip trip = new Trip(name, startDate, endDate, budget);
 
+        System.out.print("How many destinations would you like to add? ");
+        int numOfDestinations = Integer.parseInt(input.nextLine());
+
+        for (int i = 0; i < numOfDestinations; i++) {
+            System.out.print("Enter destination " + (i + 1) + ": ");
+            String destination = input.nextLine();
+            trip.addDestination(destination);
+        }
+
         System.out.println();
         System.out.println("Trip created successfully!");
         System.out.println("Trip Name: " + trip.getName());
         System.out.println("Start Date: " + trip.getStartDate());
         System.out.println("End Date: " + trip.getEndDate());
         System.out.println("Budget: $" + trip.getBudget());
+
+        System.out.println();
+        System.out.println("Your Destinations:");
+        for (String destination : trip.getDestinations()) {
+            System.out.println("- " + destination);
+        }
 
         input.close();
 
