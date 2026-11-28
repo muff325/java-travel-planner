@@ -50,4 +50,18 @@ public class Trip {
         return activities;
     }
 
+    public double calculateTotalExpenses() {
+        double total = 0;
+
+        for (Activity activity : activities) {
+            total += activity.getEstimatedCost();
+        }
+
+        return total;
+    }
+
+    public double calculateRemainingBudget() {
+        return budget - calculateTotalExpenses();
+    }
+
 }

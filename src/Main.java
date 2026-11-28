@@ -31,7 +31,7 @@ public class Main {
             trip.addDestination(destination);
         }
 
-        System.out.print("How many activities do you want to add?");
+        System.out.print("How many activities do you want to add? ");
         int numberOfActivities = Integer.parseInt(input.nextLine());
 
         for (int i = 0; i < numberOfActivities; i++) {
@@ -65,6 +65,22 @@ public class Main {
 
         for (Activity activity : trip.getActivities()) {
             System.out.printf("%s - $%.2f%n", activity.getName(), activity.getEstimatedCost());
+        }
+
+        System.out.println();
+        System.out.println("Expense Summary:");
+
+        double totalExpenses = trip.calculateTotalExpenses();
+        double remainingBudget = trip.calculateRemainingBudget();
+
+        System.out.printf("Total Expenses: $%.2f%n", totalExpenses);
+        System.out.printf("Original Budget: $%.2f%n", trip.getBudget());
+        System.out.printf("Remaining Budget: $%.2f%n", remainingBudget);
+
+        if (remainingBudget < 0) {
+            System.out.println("Warning: You are over your budget!");
+        } else {
+            System.out.println("You are within your budget!");
         }
 
         input.close();
