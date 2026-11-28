@@ -7,6 +7,7 @@ public class Trip {
     private LocalDate endDate;
     private double budget;
     private ArrayList<String> destinations;
+    private ArrayList<Activity> activities;
 
     public Trip(String name, LocalDate startDate, LocalDate endDate, double budget) {
         this.name = name;
@@ -14,10 +15,15 @@ public class Trip {
         this.endDate = endDate;
         this.budget = budget;
         this.destinations = new ArrayList<>();
+        this.activities = new ArrayList<>();
     }
 
     public void addDestination(String destination) {
         destinations.add(destination);
+    }
+
+    public void AddActivity(Activity activity) {
+        activities.add(activity);
     }
 
     public String getName() {
@@ -38,6 +44,10 @@ public class Trip {
 
     public ArrayList<String> getDestinations() {
         return destinations;
+    }
+
+    public ArrayList<Activity> getActivities() {
+        return activities;
     }
 
 }

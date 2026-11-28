@@ -31,6 +31,22 @@ public class Main {
             trip.addDestination(destination);
         }
 
+        System.out.print("How many activities do you want to add?");
+        int numberOfActivities = Integer.parseInt(input.nextLine());
+
+        for (int i = 0; i < numberOfActivities; i++) {
+            System.out.print("Enter activity " + (i + 1) + ": ");
+            String activityName = input.nextLine();
+
+            System.out.print("Enter estimated cost: $");
+            double estimatedCost = Double.parseDouble(input.nextLine());
+
+            Activity activity = new Activity(activityName, estimatedCost);
+            trip.AddActivity(activity);
+        }
+
+        
+        
         System.out.println();
         System.out.println("Trip created successfully!");
         System.out.println("Trip Name: " + trip.getName());
@@ -42,6 +58,13 @@ public class Main {
         System.out.println("Your Destinations:");
         for (String destination : trip.getDestinations()) {
             System.out.println("- " + destination);
+        }
+
+        System.out.println();
+        System.out.println("Your Activities:");
+
+        for (Activity activity : trip.getActivities()) {
+            System.out.printf("%s - $%.2f%n", activity.getName(), activity.getEstimatedCost());
         }
 
         input.close();
