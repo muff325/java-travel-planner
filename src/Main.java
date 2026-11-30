@@ -1,54 +1,82 @@
+
 import java.time.LocalDate;
 import java.util.Scanner;
+import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
+        Trip trip;
 
         System.out.println("Welcome to the Travel Planner!");
         System.out.println();
+        System.out.println("1. Create a new trip");
+        System.out.println("2. Load a saved trip");
+        System.out.print("Choose an option: ");
 
-        System.out.print("Enter the name of your trip: ");
-        String name = input.nextLine();
+        int choice = Integer.parseInt(input.nextLine());
 
-        System.out.print("Enter your start date (YYYY-MM-DD): ");
-        LocalDate startDate = LocalDate.parse(input.nextLine());
+        if (choice == 1) {
 
-        System.out.print("Enter you end date (YYYY-MM-DD): ");
-        LocalDate endDate = LocalDate.parse(input.nextLine());
+            System.out.print("Enter the name of your trip: ");
+            String name = input.nextLine();
 
-        System.out.print("Enter your budget: ");
-        double budget = Double.parseDouble(input.nextLine());
+            System.out.print("Enter your start date (YYYY-MM-DD): ");
+            LocalDate startDate = LocalDate.parse(input.nextLine());
 
-        Trip trip = new Trip(name, startDate, endDate, budget);
+            System.out.print("Enter your end date (YYYY-MM-DD): ");
+            LocalDate endDate = LocalDate.parse(input.nextLine());
 
-        System.out.print("How many destinations would you like to add? ");
-        int numOfDestinations = Integer.parseInt(input.nextLine());
+            System.out.print("Enter your budget: ");
+            double budget = Double.parseDouble(input.nextLine());
 
-        for (int i = 0; i < numOfDestinations; i++) {
-            System.out.print("Enter destination " + (i + 1) + ": ");
-            String destination = input.nextLine();
-            trip.addDestination(destination);
+            trip = new Trip(name, startDate, endDate, budget);
+
+            System.out.print("How many destinations would you like to add? ");
+            int numOfDestinations = Integer.parseInt(input.nextLine());
+
+            for (int i = 0; i < numOfDestinations; i++) {
+                System.out.print("Enter destination " + (i + 1) + ": ");
+                String destination = input.nextLine();
+                trip.addDestination(destination);
+            }
+
+            System.out.print("How many activities do you want to add? ");
+            int numberOfActivities = Integer.parseInt(input.nextLine());
+
+            for (int i = 0; i < numberOfActivities; i++) {
+                System.out.print("Enter activity " + (i + 1) + ": ");
+                String activityName = input.nextLine();
+
+                System.out.print("Enter estimated cost: $");
+                double estimatedCost =
+                        Double.parseDouble(input.nextLine());
+
+                Activity activity = new Activity(activityName, estimatedCost);
+                trip.AddActivity(activity);
+            }
+
+        } else if (choice == 2) {
+
+            try {
+                trip = FileManager.loadTrip("trip.txt");
+                System.out.println();
+                System.out.println("Trip loaded successfully!");
+
+            } catch (IOException e) {
+                System.out.println("Could not load the saved trip.");
+                input.close();
+                return;
+            }
+
+        } else {
+            System.out.println("Invalid option.");
+            input.close();
+            return;
         }
 
-        System.out.print("How many activities do you want to add? ");
-        int numberOfActivities = Integer.parseInt(input.nextLine());
-
-        for (int i = 0; i < numberOfActivities; i++) {
-            System.out.print("Enter activity " + (i + 1) + ": ");
-            String activityName = input.nextLine();
-
-            System.out.print("Enter estimated cost: $");
-            double estimatedCost = Double.parseDouble(input.nextLine());
-
-            Activity activity = new Activity(activityName, estimatedCost);
-            trip.AddActivity(activity);
-        }
-
-        
-        
         System.out.println();
-        System.out.println("Trip created successfully!");
+        System.out.println("Trip Details:");
         System.out.println("Trip Name: " + trip.getName());
         System.out.println("Start Date: " + trip.getStartDate());
         System.out.println("End Date: " + trip.getEndDate());
@@ -64,7 +92,8 @@ public class Main {
         System.out.println("Your Activities:");
 
         for (Activity activity : trip.getActivities()) {
-            System.out.printf("%s - $%.2f%n", activity.getName(), activity.getEstimatedCost());
+            System.out.printf("%s - $%.2f%n",
+                    activity.getName(), activity.getEstimatedCost());
         }
 
         System.out.println();
@@ -83,8 +112,19 @@ public class Main {
             System.out.println("You are within your budget!");
         }
 
-        input.close();
+        System.out.println();
+        System.out.print("Would you like to save this trip? (yes/no): ");
+        String saveChoice = input.nextLine();
 
-        
+        if (saveChoice.equalsIgnoreCase("yes")) {
+            try {
+                FileManager.saveTrip(trip, "trip.txt");
+                System.out.println("Trip saved successfully!");
+            } catch (IOException e) {
+                System.out.println("Could not save the trip.");
+            }
+        }
+
+        input.close();
     }
 }
