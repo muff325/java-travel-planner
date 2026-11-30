@@ -1,14 +1,33 @@
 Java Travel Planner
+A Java-based application that helps users organize trips, plan activities, and track estimated travel expenses while staying within a budget.
 
-Project Goal:
-The goal of this project is to create a Java program that helps users organize trips, plan activities, and track estimated travel expenses.
+The Problem:
+Planning a trip involves keeping track of different destinations, activities, travel dates, and expenses. It can become difficult to organize all this information and keep track of how much money is being sent.
+
+The goal of this project is to create a simple travel planner that allows users to organize their trip information in one place, estimate activity costs, calculate total expenses, and compare their spending with their planned budget.
+
+How it works:
+The travel planner is a terminal-based Java application. When the program starts, users can choose to create a new trip or load a previously saved trip.
+
+When creating a trip, users enter the trip name, start date, end date, and budget. They can then add multiple destinations and activities, along with the estimated cost of each activity.
+
+The program displays the trip information and calculates the total estimated expenses and remaining budget. If the expenses exceed the budget, the program displays a warning.
+
+Users can also save their trips to a text file and load them again later, so they do not have to enter the same information every time they use the program.
+
+System Diagram:
+The diagram below shows how the main classes work together to manage trip information and file storage.
+
 
 Features:
-- Create trips with destinations and travel dates.
-- Add activities to each trip.
-- Record estimated activity costs.
-- Calculate total trip expenses.
-- Save and load trip information using file storage.
+- Create trips with a name, start date, end date, and budget.
+- Add multiple destinations to each trip
+- Add activities with estimated costs
+- Calculate total estimated trip expenses
+- Calculate the remaining budget
+- Display a warning when expenses exceed the budget
+- Save trip information to a text file
+- Load previously saved trips
 
 Future Plans:
 - Add weather forecasts for destinations.
@@ -18,15 +37,40 @@ Future Plans:
 Tech Stack:
 - Language: Java
 - IDE: VS Code
-- Libraries: ArrayList, java.io, java.time, Scanner.
-- Data Storage: CSV or text files.
-- Version Control: Git and GitHub.
+- Version control: Git and GitHub
+- Data Storage: Plain-text file (trip.txt)
+- External APIs: None
+- Libraries:
+ArrayList for storing multiple destinations and activities
+java.io for reading and writing files
+java.time.LocalDate for managing trip dates
+Scanner for collecting user input
+
 
 Project Structure:
-- src/ – Contains Java source code.
-- docs/ – Contains the design document, Eisenhower Matrix, and system diagram.
+- Main.java – Handles the menu, user input, and displaying trip information.
+- Trip.java – Stores trip details, destinations, and activities, and calculates expenses.
+- Activity.java – Stores activity names and their estimated costs.
+- FileManager.java – Handles saving and loading trip information.
+- docs/ – Contains project documentation and the system diagram.
+- .gitignore – Prevents compiled Java files and saved test data from being tracked by Git.
 
 How to Run:
-- Clone or download the repository.
-- Open the project in VS Code.
-- Run Main.java.
+Before running the program, make sure you have:
+- Java Development Kit (JDK) installed
+- Git installed
+- A terminal or command prompt
+
+Step 1: Clone the Repository
+git clone https://github.com/muff325/java-travel-planner.git
+
+Step 2: Open the project folder
+cd java-travel-planner
+
+Step 3: Compile the Java files
+javac src/*.java
+
+Step 4: Run the program
+java -cp src Main
+
+It will then give you two options to choose from and you answer the questions and it will automatically move onto the next question whenever you press Enter. At the end, users can choose whether they want to save the trip. Saved information is stored in trip.txt and can be loaded the next time the program runs.
