@@ -1,6 +1,8 @@
 Java Travel Planner
 A Java-based application that helps users organize trips, plan activities, and track estimated travel expenses while staying within a budget.
 
+Video Submission of my Live demo, code walkthrough, etc: https://youtu.be/b2U03LVNjYs
+
 The Problem:
 Planning a trip involves keeping track of different destinations, activities, travel dates, and expenses. It can become difficult to organize all this information and keep track of how much money is being sent.
 
