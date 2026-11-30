@@ -17,7 +17,7 @@ Future Plans:
 
 Tech Stack:
 - Language: Java
-- IDE: IntelliJ IDEA
+- IDE: VS Code
 - Libraries: ArrayList, java.io, java.time, Scanner.
 - Data Storage: CSV or text files.
 - Version Control: Git and GitHub.
@@ -28,5 +28,5 @@ Project Structure:
 
 How to Run:
 - Clone or download the repository.
-- Open the project in IntelliJ IDEA.
+- Open the project in VS Code.
 - Run Main.java.
