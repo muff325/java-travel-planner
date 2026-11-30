@@ -1,5 +1,6 @@
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Scanner;
 import java.io.IOException;
 
@@ -49,10 +50,17 @@ public class Main {
                 String activityName = input.nextLine();
 
                 System.out.print("Enter estimated cost: $");
-                double estimatedCost =
-                        Double.parseDouble(input.nextLine());
+                double estimatedCost = Double.parseDouble(input.nextLine());
 
-                Activity activity = new Activity(activityName, estimatedCost);
+                System.out.print("Enter activity date (YYYY-MM-DD): ");
+                LocalDate activityDate = LocalDate.parse(input.nextLine());
+
+                System.out.print("Enter activity time (HH:MM): ");
+                LocalTime activityTime = LocalTime.parse(input.nextLine());
+
+                Activity activity = new Activity(
+                    activityName, estimatedCost, activityDate, activityTime);
+
                 trip.AddActivity(activity);
             }
 
@@ -92,8 +100,10 @@ public class Main {
         System.out.println("Your Activities:");
 
         for (Activity activity : trip.getActivities()) {
-            System.out.printf("%s - $%.2f%n",
-                    activity.getName(), activity.getEstimatedCost());
+            System.out.println(activity.getName()
+                + " | " + activity.getScheduledDate()
+                + " at " + activity.getScheduledTime()
+                + " | $" + activity.getEstimatedCost());
         }
 
         System.out.println();
