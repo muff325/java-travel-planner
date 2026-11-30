@@ -78,3 +78,7 @@ Step 4: Run the program
 java -cp src Main
 
 It will then give you two options to choose from and you answer the questions and it will automatically move onto the next question whenever you press Enter. At the end, users can choose whether they want to save the trip. Saved information is stored in trip.txt and can be loaded the next time the program runs.
+
+Example output:
+
+<img width="787" height="610" alt="image" src="https://github.com/user-attachments/assets/4091767d-34b0-4b67-86cc-a4a3ea995627" />
