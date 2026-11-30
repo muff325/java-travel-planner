@@ -31,10 +31,10 @@ Features:
 - Schedule activities with specific dates and times
 
 Future Plans:
-- Add weather forecasts for destinations.
-- Generate suggested travel itineraries.
-- Compare expenses across multiple trips.
-- Add activity scheduling with dates and times (Completed this)
+- [x] Add activity scheduling with dates and times.
+- [ ] Add weather forecasts for destinations.
+- [ ] Generate suggested travel itineraries.
+- [ ] Compare expenses across multiple trips.
 
 Tech Stack:
 - Language: Java
