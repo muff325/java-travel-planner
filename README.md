@@ -28,11 +28,13 @@ Features:
 - Display a warning when expenses exceed the budget
 - Save trip information to a text file
 - Load previously saved trips
+- Schedule activities with specific dates and times
 
 Future Plans:
 - Add weather forecasts for destinations.
 - Generate suggested travel itineraries.
 - Compare expenses across multiple trips.
+- Add activity scheduling with dates and times (Completed this)
 
 Tech Stack:
 - Language: Java
@@ -50,7 +52,7 @@ Scanner for collecting user input
 Project Structure:
 - Main.java – Handles the menu, user input, and displaying trip information.
 - Trip.java – Stores trip details, destinations, and activities, and calculates expenses.
-- Activity.java – Stores activity names and their estimated costs.
+- Activity.java – Stores activity names, estimated costs, scheduled dates, and times.
 - FileManager.java – Handles saving and loading trip information.
 - docs/ – Contains project documentation and the system diagram.
 - .gitignore – Prevents compiled Java files and saved test data from being tracked by Git.
