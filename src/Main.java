@@ -1,4 +1,3 @@
-
 import java.time.LocalDate;
 import java.util.Scanner;
 import java.io.IOException;
@@ -6,7 +5,7 @@ import java.io.IOException;
 public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        Trip trip;
+        Trip trip = null;
 
         System.out.println("Welcome to the Travel Planner!");
         System.out.println();
